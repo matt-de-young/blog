@@ -1,0 +1,73 @@
+---
+title: "Software Engineering Needs to Grow Up"
+excerpt: "LLMs didn't change what good software is. They made an old, tolerated dysfunction untenable: the bureaucratic caste we built to translate commercial intent into tickets."
+date: "2026-11-06T10:00:00.000Z"
+draft: true
+---
+
+Everyone has noticed that the boundary between product & engineering is collapsing. The usual explanation is that LLMs fundamentally changed what good software is, so of course the org chart has to change with it. I don't buy that. What LLMs changed is the cost of implementation, & in doing so they exposed a dysfunction that the industry has tolerated for twenty years because it was cheap enough to ignore. The split between the people who decide what to build & the people who build it was never justified. It was just affordable. Now it isn't, & the organizations that are "restructuring for AI" are mostly just admitting something that was true the whole time.
+
+## The Original Sin
+
+The polite fiction goes like this: product managers drive short-term customer value, engineering managers protect long-term system health, & the tension between them is an essential system of checks & balances. Separation of concerns, applied to people. It sounds like something out of a constitution, which is the point. Nobody questions a constitution.
+
+The unvarnished version is less flattering to everyone involved. Business leadership didn't trust developers to make commercial decisions, so they built a role whose job was to make those decisions for them & hand over the results. & developers, if we're honest, happily accepted that distrust as a permission slip. If someone else owns the "why", then I only own the "how", & the "how" is a much more comfortable place to live. It's where the tech stack debates happen. It's where the Kubernetes cluster gets provisioned for a product with forty users. It's where clean architecture gets applied as a purity test rather than a tool. None of that survives contact with a question like "what is this worth to the business?", so we built a wall to keep the question out.
+
+Every other established profession expects its practitioners to balance immediate deliverables against long-term liability as part of the job. A surgeon weighs this operation against the patient's health in ten years. A civil engineer signs the drawings & carries the liability for the bridge. An accountant balances what the client wants to hear against what the auditor will accept. A trial lawyer manages the case & the client's commercial exposure at the same time, & nobody thinks that needs two people with two reporting lines. Software development is the only industry I can think of that invented a separate bureaucratic caste just to translate commercial intent into day-to-day work. Not because software is uniquely hard. Because nobody trusted the engineers, & the engineers were fine with that.
+
+> [!note]
+> I've written before about [running teams without project managers or scrum masters](/posts/no-project-managers-no-scrum-masters). At ivy we still had product managers, but they were part of the project team in the same way a designer or a QA engineer is. Nobody translated for anyone. That's the model this whole post is arguing for.
+
+## The Translation Tax
+
+Here's the traditional corporate pipeline, in the order it usually happens. Customer pain, then user research, then a five-page PRD, then backlog grooming, then sprint capacity negotiation, then Jira ticket assignment, then implementation, then QA, then sprint review. Nine handoffs, give or take, & at every single one of them intent gets diluted. The customer said "I can't tell which of my invoices are overdue." By the time it reaches an engineer's IDE it says "Add a status filter to the invoice table (3 points)." The user problem has been stripped of its context & replaced with an arbitrary functional specification, & the engineer is now optimizing for the spec because the spec is all they have.
+
+This is what I mean by the translation tax. Every layer between the person with the problem & the person solving it is paid for twice: once in the salaries of the translators, & again in the quality of the solution that comes out the far end. Marty Cagan has a [sharp line about this](https://www.svpg.com/product-vs-feature-teams/): "when you're given output to deliver you are not empowered in any meaningful sense." The relay race doesn't just slow the work down. It changes what the work is.
+
+We tolerated that because implementation was expensive. If a feature took three weeks to build, a week of translation overhead was a rounding error, & the risk of an engineer building the wrong thing for three weeks felt worse than the risk of a PM specifying it badly. In 2026 that math has inverted. Hands-on-keyboard time is collapsing. With agentic tooling & a modern workflow, an engineer can prototype, build, & deploy a viable workflow in an afternoon. On my team a small change goes from idea to PR in about fifteen minutes with Claude Code, & I wrote about [what that does to the review queue](/posts/require-approvals-is-an-anti-pattern) already. When execution takes hours, a two-week sprint & a multi-step translation layer aren't a safety net. They're pure operational drag, & they're now the majority of the elapsed time on almost everything we ship.
+
+> [!important]
+> The data on this is less rosy than the vendor decks. The [DORA 2025 report](https://dora.dev/dora-report-2025/) describes AI as "an amplifier, magnifying an organization's existing strengths and weaknesses", & a [Harvard study of 655 firms](https://fion.ac/jellyfish.pdf) found that adopting coding agents substantially increased code output but had a much smaller effect on shipped software, because review became the bottleneck. In other words: the typing got faster & the process didn't. That's not an argument against the tooling. It's an argument that the process was the problem the whole time, & now we can see it.
+
+## The Grown-Up Engineer
+
+The core responsibility of engineering leadership was never "write code." It was connecting company spend to verifiable business outcomes: deciding what to build, what to buy, what to kill, & how much technical debt to carry & for how long. For a long time we let that responsibility live with a product manager & an engineering manager who negotiated it between themselves while the engineers waited for the ticket. That was always a bit of a cop-out. Now it's untenable, because the thing that engineers were uniquely valuable for, syntactic fluency, has been commoditized. Being great at a framework or a language no longer makes someone a senior professional. It makes them fast. Autonomy at a senior level now requires commercial literacy, & there is no translator left to hide behind.
+
+Gergely Orosz described this type a few years ago as the [product-minded engineer](https://blog.pragmaticengineer.com/the-product-minded-engineer/): someone who challenges specs instead of just building them, studies the business & the metrics, & follows features past launch to see whether they actually worked. What was a nice-to-have in 2019 is the baseline in 2026. In my experience it comes down to three behaviors.
+
+**Direct stakeholder & user interaction, without intermediary interpreters.** The engineer talks to the customer. Not a PM relaying what the customer said, not a research summary, not a persona. If the person building the invoice filter has never watched a user fail to find an overdue invoice, they're guessing, & the guess will be shaped by whatever was easiest to put in the ticket. At ivy, projects were pitched & led by whoever had the idea, & that person was expected to go find out whether the idea was worth anything. Often that was an engineer. It wasn't a special program. It was just the job.
+
+**Evaluating build vs. buy vs. delete based on business runway, not resume optimization.** The grown-up question isn't "which of these is the best technical solution?" It's "which of these is right given how much money we have, how long we have it, & what we're trying to find out?" Sometimes the answer is a SaaS subscription that offends everyone's engineering sensibilities. Sometimes the answer is deleting the feature. Engineers who can't make that call without a PM in the room are not senior, regardless of what their title says.
+
+**Owning production outcomes, commercial ROI, & customer churn alongside uptime.** Uptime was always an engineer's metric because it was the one thing the business couldn't argue with. But a feature that ships on time, passes every check, & never goes down can still be a failure if nobody uses it or if it drives customers away. If the engineer who built it doesn't know whether it worked, nobody on the team does, because the PM has already moved on to the next PRD.
+
+> [!question] Isn't this just asking engineers to do two jobs?
+> It's asking them to do the one job properly. Every other profession includes the commercial judgment as part of the craft, & nobody says a surgeon is doing two jobs because they consider the patient's long-term prognosis. The "second job" framing is the original sin talking.
+
+The hiring consequence is already visible. Engineers who demand pre-chewed tickets & have zero tolerance for ambiguity are becoming unemployable at tier-one operators. Not because they're bad at code, but because the thing they're good at is now the cheap part, & the thing they refuse to do is the expensive part. I would rather hire a mid-level engineer who will go talk to a customer than a staff engineer who wants a spec.
+
+## Scars Over Theory
+
+The skeptic's fear is reasonable. If you eliminate the traditional EM/PM tension, won't developers either over-engineer the infrastructure (nobody is pushing back on the Kubernetes cluster) or ship brittle, insecure prototypes that drop emails & fail audits (nobody is protecting long-term system health)? Both failure modes are real. I've seen both. The question is whether capacity management & a translation layer were ever the right defence against them, or just the defence we happened to have. I think you replace "capacity management" with structural guardrails, & there are two kinds.
+
+**System integrity guardrails** are hard platform standards that run continuously & don't care who wrote the code: automated CI/CD, rigorous observability, a zero-trust security posture, & automated compliance for whatever regime you're subject to, SOC 2, ISO 27001, or something more exotic. These aren't suggestions in a wiki. They're gates in the pipeline, & they catch the brittle prototype before it reaches a customer no matter how much autonomy the engineer had on the way there. That's a far better place to handle the security fear than a weekly meeting where an EM asks "did you think about auth?"
+
+**Business intent guardrails** are compulsory feedback loops tied directly to the field. Engineers sit in the bi-weekly GTM enablement session. They listen to churn calls. They watch session replays. Not as a cultural nicety, but as part of the definition of done. If the engineer who built the invoice filter watches five users fail to find it, that's worth more than any PRD. This is what replaces the PM as the voice of the customer: the customer, directly, on a schedule.
+
+Netflix has called this ["context not control"](https://jobs.netflix.com/culture) for years, & Basecamp's Shape Up has a whole chapter on [assigning projects, not tasks](https://basecamp.com/shapeup/3.1-chapter-10). The core principle is the same in both: control the boundaries & the outcomes, not the handoffs. Set the budget, set the standards the system must meet, set the loop that keeps the team honest about what the customer needs, & then get out of the way. At ivy the budget was the main guardrail & it worked better than any amount of sprint planning did, because it forced the team to make the commercial trade-offs themselves instead of having them made upstream & handed down.
+
+> [!important]
+> This only works if the guardrails are real. A CI pipeline that's been red for a month is not a guardrail. A "customer call" that's a PM reading notes aloud is not a feedback loop. If the structure is theatre, you've removed the translation layer & replaced it with nothing, & the skeptic was right.
+
+## Organizational Convergence
+
+The last piece is the reporting line, & it's the one most organizations will resist hardest. At the team level, product & engineering should not report up through separate, adversarial trees. The "checks & balances" story was always a polite name for two managers whose incentives point in different directions arguing about the same five engineers. End the warring factions. A team should share a single operational outcome, & the people on it should answer to that outcome, not to a functional hierarchy that measures them on something else.
+
+That requires a skill inversion on both sides. High-performing PMs need genuine technical literacy: enough to understand the system architecture, read an API design, & know why one approach is a week & another is a quarter. High-performing EMs need to master P&L basics, unit economics, & customer discovery, because if the team is accountable for a business outcome, the person leading it had better be able to read the business. A PM who can't follow the architecture discussion & an EM who can't read the P&L are both just translators, & we've established what translators cost.
+
+> [!question] Does this mean product managers go away?
+> No, & I'd be suspicious of anyone who says so. It means the PM is on the team, with the team, accountable for the same outcome as the team, the way a designer or a QA engineer is. The thing that goes away is the PM as an external supplier of requirements. ivy had PMs the entire time I was there. They just didn't hand anything off.
+
+So here's the call to action, aimed at engineering leaders specifically, because we're the ones with the most to answer for. Stop running ticket shops. Stop measuring your team on story points burned & resource allocation & "capacity." Those metrics exist to make the translation layer look productive, & they're the reason the layer survived this long. Treat your team as a squad of internal founders whose value is measured by business impact, hold them to that standard, & build the guardrails that make it safe to do so.
+
+LLMs didn't make software engineering harder. They made it cheaper, & in doing so they took away the excuse. The industry has spent two decades acting like engineers can't be trusted with the business & engineers have spent two decades agreeing. It's time to grow up.
